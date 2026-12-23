@@ -2,13 +2,6 @@
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-// https://tailwindcss.com/docs/responsive-design
-// Breakpoint prefix	Minimum width	CSS
-// sm	40rem (640px)	@media (width >= 40rem) { ... }
-// md	48rem (768px)	@media (width >= 48rem) { ... }
-// lg	64rem (1024px)	@media (width >= 64rem) { ... }
-// xl	80rem (1280px)	@media (width >= 80rem) { ... }
-
 interface Props {
   xs: ImageMetadata; // img url 640px
   sm: ImageMetadata; // img url 768px
@@ -20,47 +13,34 @@ interface Props {
 
 const { xs, sm, md, lg, xl, alt } = Astro.props;
 
-const xsImg = await getImage({
-  src: xs,
-});
-
-const smImg = await getImage({
-  src: sm,
-});
-
-const mdImg = await getImage({
-  src: md,
-});
-
-const lgImg = await getImage({
-  src: lg,
-});
-
-const xlImg = await getImage({
-  src: xl,
-});
+const xsImg = await getImage({ src: xs });
+const smImg = await getImage({ src: sm });
+const mdImg = await getImage({ src: md });
+const lgImg = await getImage({ src: lg });
+const xlImg = await getImage({ src: xl });
 ---
 
-<div class="bg-white overflow-hidden sketchy hover:opacity-75">
+<div class="bg-white overflow-hidden sketchy hover:opacity-85 transition-opacity">
   <picture>
     <source media="(max-width: 640px)" srcset={xsImg.src} />
     <source media="(max-width: 768px)" srcset={smImg.src} />
     <source media="(max-width: 1024px)" srcset={mdImg.src} />
     <source media="(max-width: 1280px)" srcset={lgImg.src} />
-    <source media="(min-width: 1280px)" srcset={xlImg.src} />
-    <img src={xlImg.src} alt={alt} class="w-full max-h-[240px] object-cover" />
+    <source media="(min-width: 1281px)" srcset={xlImg.src} />
+    <img
+      src={xlImg.src}
+      alt={alt}
+      class="w-full max-h-[240px] sm:max-h-[340px] lg:max-h-[420px] object-cover block"
+    />
   </picture>
 </div>
 
 <style>
   .sketchy {
     width: 100%;
-    display: inline-block;
+    display: block;
     border: 3px solid #1e4a25;
-    font-size: 2.5rem;
     border-radius: 2% 6% 5% 4% / 1% 1% 2% 4%;
-    text-transform: uppercase;
-    letter-spacing: 0.3ch;
     background: #ffffff;
     position: relative;
 
@@ -73,8 +53,9 @@ const xlImg = await getImage({
       position: absolute;
       top: 50%;
       left: 50%;
-      transform: translate3d(-50%, -50%, 0) scale(1.015) rotate(0.5deg);
+      transform: translate3d(-50%, -50%, 0) scale(1.01) rotate(0.4deg);
       border-radius: 1% 1% 2% 4% / 2% 6% 5% 4%;
+      pointer-events: none;
     }
   }
 </style>

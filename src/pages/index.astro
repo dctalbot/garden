@@ -2,15 +2,14 @@
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ResponsiveImg from "../components/ResponsiveImg.astro";
-import Card from "../components/Card.astro";
 import db from "../db.json";
 
 const instaAstroImages = Object.values(
   import.meta.glob("/src/assets/img/insta/*.jpg", { eager: true }),
-).map((mod) => mod.default);
+).map((mod: any) => mod.default);
 
 const images = db["media"]
-  .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+  .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
   .slice(0, 20)
   .map((m) => {
     const img = instaAstroImages.find((img) => img.src.includes(m.id));
@@ -18,252 +17,310 @@ const images = db["media"]
       ...m,
       src: img,
     };
-  });
+  })
+  .filter((m) => Boolean(m.src));
 
 const heroImage = Object.values(
   import.meta.glob("/src/assets/img/mdg/MDG_garden-sign_1e4a25.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const mapbox640 = Object.values(
   import.meta.glob("/src/assets/img/mapbox-outdoor/320x250@2x.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const mapbox768 = Object.values(
   import.meta.glob("/src/assets/img/mapbox-outdoor/384x250@2x.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const mapbox1024 = Object.values(
   import.meta.glob("/src/assets/img/mapbox-outdoor/512x250@2x.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const mapbox1280 = Object.values(
   import.meta.glob("/src/assets/img/mapbox-outdoor/640x250@2x.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const mapbox1536 = Object.values(
   import.meta.glob("/src/assets/img/mapbox-outdoor/768x250@2x.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const labyrinth = Object.values(
   import.meta.glob("/src/assets/img/labyrinth-green.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const greens = Object.values(
   import.meta.glob("/src/assets/img/veg/greens.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const sunflower = Object.values(
   import.meta.glob("/src/assets/img/veg/sunflower.JPG", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const strawberry = Object.values(
   import.meta.glob("/src/assets/img/veg/strawberry.png", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
 
 const squash = Object.values(
   import.meta.glob("/src/assets/img/veg/squash.JPG", {
     eager: true,
   }),
-).map((mod) => mod.default)[0];
+).map((mod: any) => mod.default)[0];
+
+const featureSections = [
+  {
+    title: "Volunteer",
+    blurb:
+      "No experience or ongoing commitment needed. Drop in for a shift between May and October—tools, gloves, and water are on hand.",
+    ctaLabel: "How to volunteer",
+    href: "/volunteer",
+    external: false,
+    image: greens,
+    imageAlt: "Fresh greens growing in the garden",
+  },
+  {
+    title: "Events",
+    blurb:
+      "Join us for free community workshops, potlucks, and seasonal gatherings in the garden.",
+    ctaLabel: "See upcoming events",
+    href: "/events",
+    external: false,
+    image: squash,
+    imageAlt: "Squash growing in the garden",
+  },
+  {
+    title: "Contact Us",
+    blurb:
+      "Have a question, want to teach a workshop, or looking to connect with our working groups? Reach out anytime.",
+    ctaLabel: "Get in touch",
+    href: "/contact",
+    external: false,
+    image: strawberry,
+    imageAlt: "Strawberries growing in the garden",
+  },
+  {
+    title: "Partners & Donate",
+    blurb:
+      "An initiative of North Brooklyn Mutual Aid and GrowNYC. Support our seeds, soil, and free community programming.",
+    ctaLabel: "Make a donation",
+    href: "https://donate.mccarren.garden",
+    external: true,
+    image: sunflower,
+    imageAlt: "Sunflowers blooming in the garden",
+    showPartners: true,
+  },
+];
 ---
 
-<Layout>
-  <main class="mx-auto">
-    <section id="hero-section" class="max-w-sm mx-auto w-full">
-      <Image
-        src={heroImage}
-        alt="McCarren Demo Garden"
-        class="p-8 object-contain w-full"
-      />
-    </section>
+<Layout
+  title="McCarren Park Demonstration Garden"
+  canonicalPath="/"
+>
+  <div class="space-y-12 sm:space-y-16">
+    <section
+      id="hero-section"
+      class="flex flex-col items-center text-center gap-6 sm:gap-8"
+    >
+      <div class="flex justify-center">
+        <Image
+          src={heroImage}
+          alt="McCarren Demo Garden"
+          class="w-full max-w-[260px] sm:max-w-xs md:max-w-sm object-contain"
+        />
+      </div>
 
-    <section id="about-section" class="mt-4 min-w-sm max-w-sm mx-auto">
-      <div class="max-w-3xl mx-auto px-4 text-center">
-        <p class="text-lg mb-8">Hello gardeners!</p>
-        <p class="text-lg mb-8">
-          The McCarren Park Demonstration Garden is an initiative of North
-          Brooklyn Mutual Aid and GrowNYC. We're a space for environmental
-          education and climate justice, and we're so happy you're here.
-        </p>
+      <p class="text-lg sm:text-xl leading-relaxed max-w-3xl mx-auto">
+        We're a shared community garden in McCarren Park—an initiative of North
+        Brooklyn Mutual Aid and GrowNYC—growing fresh produce for our
+        neighborhood's free fridges. There are no individual plots in our
+        garden—we grow everything together. We also host free workshops and
+        community events.
+      </p>
 
-        <p class="text-lg mb-8">
-          There are no individual plots in our garden—we grow everything
-          together. We focus on food and flowers to stock our local free
-          fridges. In 2024, we harvested 935 lbs of produce for our neighbors!
-          We also provide free workshops and events for the community, and a
-          chance to make new friends while getting your hands a little dirty.
-        </p>
-
-        <p class="text-lg mb-8">
-          Our season runs from early May to late October, and we have three to
-          four gardening shifts per week. Read on for all the information you'll
-          need to join us. <br />See you in the garden!
-        </p>
+      <div class="w-full max-w-3xl mx-auto space-y-5 pt-2">
+        <h2 class="text-3xl sm:text-4xl">Here was our 2026 season in numbers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+          <div class="flex flex-col items-center">
+            <span
+              class="text-5xl sm:text-6xl leading-none"
+              style="font-family: 'Dear', 'Lora', Georgia, serif;"
+            >
+              X
+            </span>
+            <span class="text-base sm:text-lg mt-2">lbs of produce</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span
+              class="text-5xl sm:text-6xl leading-none"
+              style="font-family: 'Dear', 'Lora', Georgia, serif;"
+            >
+              X
+            </span>
+            <span class="text-base sm:text-lg mt-2">free community events</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span
+              class="text-5xl sm:text-6xl leading-none"
+              style="font-family: 'Dear', 'Lora', Georgia, serif;"
+            >
+              X
+            </span>
+            <span class="text-base sm:text-lg mt-2">volunteers</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="insta-section" class="p-4 min-w-sm max-w-3xl mx-auto">
-      <div class="max-w-6xl mx-auto bg-center bg-[length:30%] bg-no-repeat">
-        <div
-          class="flex gap-4 overflow-x-auto items-stretch snap-x snap-mandatory"
-        >
-          {
-            images.map((i) => (
-              <a
-                href={i.permalink}
-                target="_blank"
-                class="rounded-2xl shrink-0 aspect-square bg-white snap-center"
-              >
+    <section id="features-section" aria-label="Explore the garden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {
+          featureSections.map((item) => (
+            <article class="sketchy-box overflow-hidden flex flex-col">
+              <div class="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#1e4a25]">
                 <Image
-                  src={i.src}
-                  width={240}
-                  height={240}
-                  alt="instagram photo"
-                  class="rounded-2xl object-cover shrink-0 aspect-square hover:opacity-75"
-                  style="border: solid 2px #1e4a25;"
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width={640}
+                  height={400}
+                  class="w-full h-full object-cover"
                 />
-              </a>
-            ))
-          }
-        </div>
+              </div>
+              <div class="p-6 flex flex-col flex-1 justify-between gap-4">
+                <div class="space-y-3">
+                  <h2 class="text-3xl sm:text-4xl">{item.title}</h2>
+                  <p class="text-base sm:text-lg leading-relaxed max-w-prose">
+                    {item.blurb}
+                  </p>
+                  {item.showPartners && (
+                    <div class="flex flex-wrap items-center gap-2 pt-1 text-sm font-bold">
+                      <span class="px-3 py-1 rounded-full border-2 border-[#1e4a25] bg-[#f3f7f3]">
+                        North Brooklyn Mutual Aid
+                      </span>
+                      <span class="px-3 py-1 rounded-full border-2 border-[#1e4a25] bg-[#f3f7f3]">
+                        GrowNYC
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <a
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    class="btn-primary text-base"
+                  >
+                    {item.ctaLabel}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </section>
 
-    <section id="cards-section" class="p-4 max-w-xl mx-auto">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Card image={greens} title="Getting Started">
-          <p>
-            Before your first volunteer shift, make sure to
-            <a href="https://www.grownyc.org/waiver" target="_blank"
-              >sign the waiver</a
-            >. Read through our
+    <section id="insta-section" class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-3xl sm:text-4xl">From the garden</h2>
+        <a
+          href="https://www.instagram.com/mccarrendemogarden/?hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-link text-base"
+        >@mccarrendemogarden</a>
+      </div>
+      <div class="flex gap-4 overflow-x-auto pb-2 items-stretch snap-x snap-mandatory">
+        {
+          images.map((i) => (
             <a
-              href="https://docs.google.com/document/d/1jRYqglmPRjCGxLIhoPQzQApvLKHElvUfJz6Uus10ors/edit?tab=t.0"
-              target="_blank">Start Guide and FAQ.</a
+              href={i.permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-2xl shrink-0 aspect-square bg-white snap-center"
             >
-          </p>
-        </Card>
+              <Image
+                src={i.src}
+                width={240}
+                height={240}
+                alt="Instagram photo from McCarren Demo Garden"
+                class="rounded-2xl object-cover shrink-0 aspect-square hover:opacity-80 transition-opacity"
+                style="border: solid 2px #1e4a25;"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
-        <Card image={squash} title="Garden Tools">
-          <p>
-            Sign up for shifts using the
-            <a
-              href="https://docs.google.com/document/d/1VvRDg0dtB6fMnfTPvYF0Uj974QFox-MXYCzbpVSIHl4/edit?tab=t.0"
-              target="_blank">Volunteer Calendar</a
-            >. When you're at the garden, track what you're harvesting with the
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSf07ftSzXBDcyICAvPg4JQZ_hm8wLfOPmgFoWYbvXOTZpmRyg/viewform?usp=header"
-              target="_blank">Harvest Log.</a
-            >
-          </p>
-        </Card>
+    <section id="map-section" class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-3xl sm:text-4xl">Find the garden</h2>
+        <a
+          href="https://maps.app.goo.gl/XBrreUGBQAK3nwfw8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-link text-base"
+        >Open in Google Maps</a>
+      </div>
+      <a
+        href="https://maps.app.goo.gl/XBrreUGBQAK3nwfw8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block"
+      >
+        <ResponsiveImg
+          xs={mapbox640}
+          sm={mapbox768}
+          md={mapbox1024}
+          lg={mapbox1280}
+          xl={mapbox1536}
+          alt="Map of McCarren Park Demonstration Garden location"
+        />
+      </a>
+    </section>
 
-        <Card image={labyrinth} title="Bats!">
-          <p>
-            The garden gets a steady stream of eastern red and big brown
-            bats. See who's swooping by on our <a
+    <section id="bats-section" class="sketchy-box p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-[auto_1fr] items-center gap-6">
+        <Image
+          src={labyrinth}
+          alt=""
+          width={120}
+          height={120}
+          class="w-24 h-24 sm:w-28 sm:h-28 object-contain"
+        />
+        <div class="space-y-3 max-w-prose">
+          <h2 class="text-3xl sm:text-4xl">Bats!</h2>
+          <p class="text-base sm:text-lg leading-relaxed">
+            The garden gets a steady stream of eastern red and big brown bats.
+            See who's swooping by on the Urban Bat Project's{" "}
+            <a
               href="https://urbanbatprojectnyc.github.io/QuartoMaps/McCarren%20Demonstration%20Garden.html"
-              target="_blank">bat tracker.</a
-            >
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >bat tracker</a>.
           </p>
-        </Card>
-
-        <Card image={strawberry} title="Keep in touch">
-          <p>
-            Follow us on <a
-              href="https://www.instagram.com/mccarrendemogarden/?hl=en"
-              target="_blank">Instagram</a
-            > to find out about our upcoming events! Join our <a
-              href="https://greenpointstrong.slack.com/join/shared_invite/zt-2d7kg7fcn-gWYETElPoGOThEWVqvoO_w#/shared-invite/email"
-              target="_blank">Slack</a
-            > chat and subscribe to our <a
-              href="https://mccarrendemogarden.substack.com/"
-              target="_blank">newsletter.</a
-            >
-          </p>
-        </Card>
-
-        <Card image={sunflower} title="Donate">
-          <p>
-            Support the garden and our mission by <a
-              href="https://donate.mccarren.garden"
-              target="_blank">making a donation.</a
-            >
-          </p>
-        </Card>
-
-        <div class="col-span-full min-w-sm">
-          <a
-            href="https://maps.app.goo.gl/XBrreUGBQAK3nwfw8"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ResponsiveImg
-              xs={mapbox640}
-              sm={mapbox768}
-              md={mapbox1024}
-              lg={mapbox1024}
-              xl={mapbox1024}
-              alt="Map of garden location"
-            />
-          </a>
         </div>
       </div>
     </section>
-  </main>
-
-  <style>
-    @reference "../styles/global.css";
-
-    * {
-      color: #1e4a25;
-      font-family: "Lora";
-    }
-
-    section {
-      @apply w-full;
-      min-height: 250px;
-    }
-
-    /* 
-    Base Color:          #2A6432 (Dark Green)
-    Lighter Shade:       #3E8650 (Medium Green)
-    Lightest Shade:      #A8D5B1 (Soft Pastel Green)
-    Darker Shade:        #1E4A25 (Deep Forest Green)
-    Accent Color:        #F2C94C (Golden Yellow)
-    Complementary Color: #64322A (Earthy Brown) 
-
-    green gradient:
-    #052903
-    #052502
-    #042002
-    #041c02
-    #031702
-    #021201
-    #020e01
-    #010901
-    #010500
-    #000000
-    */
-  </style>
+  </div>
 </Layout>

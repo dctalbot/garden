@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EventList from "../components/EventList.astro";
+---
+
+<Layout
+  title="Events | McCarren Park Demonstration Garden"
+  description="Upcoming and recent community workshops, potlucks, and seasonal events at the McCarren Park Demonstration Garden."
+  canonicalPath="/events"
+>
+  <div class="space-y-10">
+    <section class="max-w-prose space-y-4">
+      <h1 class="text-4xl sm:text-5xl">Events</h1>
+      <p class="text-lg leading-relaxed">
+        We host free workshops, potlucks, and seasonal gatherings for the
+        community.
+      </p>
+    </section>
+
+    <EventList showPast={true} pastLimit={9} />
+  </div>
+</Layout>

@@ -1,0 +1,98 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+---
+
+<Layout
+  title="Contact Us | McCarren Park Demonstration Garden"
+  description="Reach the McCarren Park Demonstration Garden on Instagram, email, our newsletter, or Slack."
+  canonicalPath="/contact"
+>
+  <div class="space-y-10">
+    <section class="max-w-prose space-y-4">
+      <h1 class="text-4xl sm:text-5xl">Contact Us</h1>
+      <p class="text-lg leading-relaxed">
+        Have a question about volunteering, workshops, or partnering with the
+        garden? We're all volunteers, so please pardon any delays—we'll get back
+        to you as soon as we can.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+      <Card title="Instagram">
+        <div class="space-y-4 flex-1 flex flex-col justify-between">
+          <p>
+            Follow us for event announcements, harvest updates, and photos from
+            the garden, or send us a DM anytime.
+          </p>
+          <div>
+            <a
+              href="https://www.instagram.com/mccarrendemogarden/?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary text-base"
+            >
+              @mccarrendemogarden
+            </a>
+          </div>
+        </div>
+      </Card>
+
+      <Card title="Email">
+        <div class="space-y-4 flex-1 flex flex-col justify-between">
+          <p>
+            Send us an email with questions about shifts, partnerships, or
+            teaching a workshop at the garden.
+          </p>
+          <div>
+            <a
+              href="mailto:nbkstewards@gmail.com"
+              class="btn-primary text-base"
+            >
+              nbkstewards@gmail.com
+            </a>
+          </div>
+        </div>
+      </Card>
+
+      <Card title="Newsletter">
+        <div class="space-y-4 flex-1 flex flex-col justify-between">
+          <p>
+            Subscribe to our Substack newsletter for seasonal updates, new shift
+            schedules, and upcoming community events.
+          </p>
+          <div>
+            <a
+              href="https://mccarrendemogarden.substack.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary text-base"
+            >
+              Subscribe on Substack
+            </a>
+          </div>
+        </div>
+      </Card>
+
+      <Card title="Slack">
+        <div class="space-y-4 flex-1 flex flex-col justify-between">
+          <p>
+            Join the North Brooklyn Mutual Aid Slack and hop into
+            <strong>#mccarren-demo-garden</strong> to chat with gardeners and
+            working groups.
+          </p>
+          <div>
+            <a
+              href="https://greenpointstrong.slack.com/join/shared_invite/zt-2d7kg7fcn-gWYETElPoGOThEWVqvoO_w#/shared-invite/email"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary text-base"
+            >
+              Join Slack
+            </a>
+          </div>
+        </div>
+      </Card>
+    </section>
+  </div>
+</Layout>

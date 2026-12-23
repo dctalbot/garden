@@ -1,0 +1,237 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/Card.astro";
+import ResponsiveImg from "../components/ResponsiveImg.astro";
+
+const mapbox640 = Object.values(
+  import.meta.glob("/src/assets/img/mapbox-outdoor/320x250@2x.png", {
+    eager: true,
+  }),
+).map((mod: any) => mod.default)[0];
+
+const mapbox768 = Object.values(
+  import.meta.glob("/src/assets/img/mapbox-outdoor/384x250@2x.png", {
+    eager: true,
+  }),
+).map((mod: any) => mod.default)[0];
+
+const mapbox1024 = Object.values(
+  import.meta.glob("/src/assets/img/mapbox-outdoor/512x250@2x.png", {
+    eager: true,
+  }),
+).map((mod: any) => mod.default)[0];
+
+const mapbox1280 = Object.values(
+  import.meta.glob("/src/assets/img/mapbox-outdoor/640x250@2x.png", {
+    eager: true,
+  }),
+).map((mod: any) => mod.default)[0];
+
+const mapbox1536 = Object.values(
+  import.meta.glob("/src/assets/img/mapbox-outdoor/768x250@2x.png", {
+    eager: true,
+  }),
+).map((mod: any) => mod.default)[0];
+---
+
+<Layout
+  title="Volunteer | McCarren Park Demonstration Garden"
+  description="How to volunteer at the McCarren Park Demonstration Garden: sign up, sign the waiver, and drop in for a shift."
+  canonicalPath="/volunteer"
+>
+  <div class="space-y-12">
+    <section class="max-w-prose space-y-4">
+      <h1 class="text-4xl sm:text-5xl">Volunteer with us</h1>
+      <p class="text-lg leading-relaxed">
+        Garden experts and beginners are all welcome. Our season runs from
+        <strong>early May to late October</strong>. Visiting in the off-season?
+        Subscribe to our{" "}
+        <a
+          href="https://mccarrendemogarden.substack.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-link"
+        >newsletter</a>{" "}
+        or check{" "}
+        <a href="/events" class="inline-link">upcoming events</a> to hear when
+        spring shifts open.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 sketchy-box p-6 sm:p-8 space-y-6">
+        <h2 class="text-3xl sm:text-4xl">Three steps to get started</h2>
+        <ol class="space-y-5 list-none p-0 m-0">
+          <li class="flex gap-4 items-start">
+            <span
+              class="shrink-0 w-9 h-9 rounded-full bg-[#1e4a25] text-white font-bold flex items-center justify-center text-lg"
+            >
+              1
+            </span>
+            <div class="space-y-1 max-w-prose">
+              <h3 class="text-2xl">Fill out the sign-up form</h3>
+              <p class="text-base sm:text-lg leading-relaxed">
+                Let us know you're interested in volunteering so we can welcome
+                you into the garden. <em>(Sign-up form link coming soon.)</em>
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-4 items-start">
+            <span
+              class="shrink-0 w-9 h-9 rounded-full bg-[#1e4a25] text-white font-bold flex items-center justify-center text-lg"
+            >
+              2
+            </span>
+            <div class="space-y-1 max-w-prose">
+              <h3 class="text-2xl">Sign the waiver</h3>
+              <p class="text-base sm:text-lg leading-relaxed">
+                Before your first shift each season,{" "}
+                <a
+                  href="https://www.grownyc.org/waiver"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-link"
+                >sign the GrowNYC waiver</a>.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-4 items-start">
+            <span
+              class="shrink-0 w-9 h-9 rounded-full bg-[#1e4a25] text-white font-bold flex items-center justify-center text-lg"
+            >
+              3
+            </span>
+            <div class="space-y-1 max-w-prose">
+              <h3 class="text-2xl">Come to a shift</h3>
+              <p class="text-base sm:text-lg leading-relaxed">
+                Pick a shift on the{" "}
+                <a
+                  href="https://docs.google.com/document/d/1VvRDg0dtB6fMnfTPvYF0Uj974QFox-MXYCzbpVSIHl4/edit?tab=t.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-link"
+                >Volunteer Calendar</a>{" "}
+                and drop in whenever you're free.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+        <Card title="Volunteer schedule">
+          <div class="space-y-3 text-base">
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>Sundays:</strong> 10:00am – 12:00pm</li>
+              <li><strong>Tuesdays:</strong> 8:00am – 9:30am</li>
+              <li><strong>Thursdays:</strong> 6:00pm – 7:30pm</li>
+              <li><strong>Saturdays:</strong> 10:00am – 12:00pm (in hot weather)</li>
+            </ul>
+            <p>
+              We skip rainy days. Check the{" "}
+              <a
+                href="https://docs.google.com/document/d/1VvRDg0dtB6fMnfTPvYF0Uj974QFox-MXYCzbpVSIHl4/edit?tab=t.0"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Volunteer Calendar</a>{" "}
+              for changes and extra shifts.
+            </p>
+            <p>
+              No ongoing commitment needed—drop in as you're available. New
+              gardeners can join orientation on the{" "}
+              <strong>first Sunday of each month</strong>.
+            </p>
+          </div>
+        </Card>
+
+        <Card title="What to bring">
+          <div class="space-y-3 text-base">
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Water bottle</li>
+              <li>Sunscreen and a hat</li>
+              <li>Clothes you don't mind getting dirty</li>
+            </ul>
+            <p>
+              We provide all tools and gloves, plus spare sunscreen and drinking
+              water on hand.
+            </p>
+          </div>
+        </Card>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <div class="space-y-3">
+        <h2 class="text-3xl sm:text-4xl">Garden &amp; Free Fridge map</h2>
+        <p class="text-base sm:text-lg leading-relaxed max-w-prose">
+          Find us in McCarren Park. Our two Free Fridge locations are
+          <strong>SPARSA (Manhattan Ave)</strong> and the
+          <strong>Cooper Park Houses</strong>.
+        </p>
+      </div>
+
+      <a
+        href="https://maps.app.goo.gl/XBrreUGBQAK3nwfw8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block"
+      >
+        <ResponsiveImg
+          xs={mapbox640}
+          sm={mapbox768}
+          md={mapbox1024}
+          lg={mapbox1280}
+          xl={mapbox1536}
+          alt="Map of McCarren Park Demonstration Garden location"
+        />
+      </a>
+
+      <div class="sketchy-box p-6 sm:p-8 max-w-prose space-y-2">
+        <h3 class="text-2xl sm:text-3xl">Where the harvest goes</h3>
+        <p class="text-base sm:text-lg leading-relaxed">
+          Almost all of our harvests get donated to the Mutual Aid Free Fridges
+          at <strong>SPARSA (Manhattan Ave)</strong> and the{" "}
+          <strong>Cooper Park Houses</strong> to feed our neighbors.
+        </p>
+      </div>
+    </section>
+
+    <section class="sketchy-box p-6 sm:p-8 space-y-4">
+      <h2 class="text-3xl sm:text-4xl">Helpful links</h2>
+      <ul class="flex flex-wrap gap-x-8 gap-y-3 text-base sm:text-lg list-none p-0 m-0">
+        <li>
+          <a
+            href="https://docs.google.com/document/d/1jRYqglmPRjCGxLIhoPQzQApvLKHElvUfJz6Uus10ors/edit?tab=t.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Start Guide and FAQ
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSf07ftSzXBDcyICAvPg4JQZ_hm8wLfOPmgFoWYbvXOTZpmRyg/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Harvest Log
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://maps.app.goo.gl/XBrreUGBQAK3nwfw8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Garden on Google Maps
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Layout>
