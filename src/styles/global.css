@@ -1,1 +1,83 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    color: #1e4a25;
+    font-family: "Lora", Georgia, serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Dear", "Lora", Georgia, serif;
+    line-height: 1.1;
+  }
+
+  a {
+    color: #1e4a25;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #1e4a25;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.inline-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #1e4a25;
+  text-underline-offset: 3px;
+}
+
+.inline-link:hover {
+  color: #3e8650;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 1.375rem;
+  background-color: #1e4a25;
+  color: #ffffff;
+  font-weight: 700;
+  border: 3px solid #1e4a25;
+  border-radius: 95% 4% 92% 5% / 4% 95% 6% 95%;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.btn-primary:hover {
+  background-color: #2a6432;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  background-color: #ffffff;
+  color: #1e4a25;
+  font-weight: 700;
+  border: 2.5px solid #1e4a25;
+  border-radius: 4% 95% 6% 95% / 95% 4% 92% 5%;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: #f3f7f3;
+  color: #1e4a25;
+}
+
+.sketchy-box {
+  background-color: #ffffff;
+  border: 3px solid #1e4a25;
+  border-radius: 2% 6% 5% 4% / 1% 1% 2% 4%;
+}

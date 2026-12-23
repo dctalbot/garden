@@ -1,59 +1,139 @@
 ---
 import "../styles/global.css";
 
-const squash = Object.values(
+const bgTile = Object.values(
   import.meta.glob("/src/assets/img/veg/vintage-tile-whitesmoke-5.png", {
     eager: true,
-  })
-).map((mod) => mod.default)[0];
+  }),
+).map((mod: any) => mod.default)[0];
 
 interface Props {
   title?: string;
-  canonicalUrl?: string;
+  description?: string;
+  canonicalPath?: string;
 }
 
 const {
   title = "McCarren Park Demonstration Garden",
-  canonicalUrl = "https://mccarren.garden",
+  description = "The McCarren Park Demonstration Garden is an initiative of North Brooklyn Mutual Aid and GrowNYC growing fresh food for our neighborhood's free fridges.",
+  canonicalPath = "/",
 } = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, "https://mccarren.garden").toString();
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/volunteer", label: "Volunteer" },
+  { href: "/events", label: "Events" },
+  { href: "/contact", label: "Contact Us" },
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <meta
-      name="description"
-      content="The McCarren Park Demonstration Garden is an initiative of North Brooklyn Mutual Aid which grows fresh food for donation to the neighborhood’s free fridges."
-    />
+    <meta name="description" content={description} />
 
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mccarren.garden" />
-    <meta property="og:title" content="McCarren Park Demonstration Garden" />
-    <meta
-      property="og:description"
-      content="The McCarren Park Demonstration Garden is an initiative of North Brooklyn Mutual Aid which grows fresh food for donation to the neighborhood’s free fridges."
-    />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
 
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://mccarren.garden" />
-    <meta
-      property="twitter:title"
-      content="McCarren Park Demonstration Garden"
-    />
-    <meta
-      property="twitter:description"
-      content="The McCarren Park Demonstration Garden is an initiative of North Brooklyn Mutual Aid which grows fresh food for donation to the neighborhood’s free fridges."
-    />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
   </head>
-  <body style={`background-image: url(${squash.src}); background-size: 300px;`}>
-    <slot />
+  <body
+    class="min-h-screen flex flex-col"
+    style={`background-image: url(${bgTile.src}); background-size: 300px;`}
+  >
+    <header class="w-full border-b-2 border-[#1e4a25]/20 bg-white/85 backdrop-blur-xs">
+      <div class="mx-auto w-full max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="/"
+          class="text-2xl sm:text-3xl font-normal tracking-wide no-underline hover:text-[#3e8650]"
+          style="font-family: 'Dear', 'Lora', Georgia, serif;"
+        >
+          McCarren Demo Garden
+        </a>
+        <nav aria-label="Primary" class="flex flex-wrap items-center gap-1 sm:gap-2">
+          {
+            navLinks.map(({ href, label }) => {
+              const isActive = currentPath === href;
+              return (
+                <a
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  class:list={[
+                    "min-h-[44px] inline-flex items-center whitespace-nowrap px-2 sm:px-3 py-1.5 text-sm sm:text-base font-bold rounded-md no-underline transition-colors",
+                    isActive
+                      ? "bg-[#1e4a25] text-white"
+                      : "text-[#1e4a25] hover:bg-[#1e4a25]/10",
+                  ]}
+                >
+                  {label}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10 flex-1">
+      <slot />
+    </main>
+
+    <footer class="w-full border-t-2 border-[#1e4a25]/20 bg-white/85 mt-12">
+      <div class="mx-auto w-full max-w-6xl px-4 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="text-sm">
+          McCarren Park Demonstration Garden &middot; North Brooklyn Mutual Aid &amp; GrowNYC
+        </p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          <a
+            href="https://www.instagram.com/mccarrendemogarden/?hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Instagram
+          </a>
+          <a
+            href="https://greenpointstrong.slack.com/join/shared_invite/zt-2d7kg7fcn-gWYETElPoGOThEWVqvoO_w#/shared-invite/email"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Slack
+          </a>
+          <a
+            href="https://mccarrendemogarden.substack.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Newsletter
+          </a>
+          <a
+            href="https://donate.mccarren.garden"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link min-h-[44px] inline-flex items-center"
+          >
+            Donate
+          </a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
 
@@ -69,16 +149,16 @@ const {
   @font-face {
     font-family: "Lora";
     src: url("/fonts/lora/static/Lora-Regular.ttf") format("truetype");
-    font-weight: normal;
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
   }
 
-  /* @font-face {
-    font-family: "Zine";
-    src: url("/fonts/zine/vector.otf") format("opentype");
-    font-weight: normal;
+  @font-face {
+    font-family: "Lora";
+    src: url("/fonts/lora/static/Lora-Bold.ttf") format("truetype");
+    font-weight: 700;
     font-style: normal;
     font-display: swap;
-  } */
+  }
 </style>

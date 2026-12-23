@@ -1,20 +1,15 @@
 ---
-const { image, title } = Astro.props;
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
 ---
 
-<div
-  class="mx-auto max-w-xs card-container paper-note flex-1 overflow-hidden w-full"
->
-  <!-- <Image
-    class="absolute inset-0 w-full h-full object-cover object-center"
-    src={image}
-    alt={title}
-  /> -->
-  <div
-    class="relative z-10 px-6 py-4 flex flex-col justify-start text-lg leading-relaxed h-full"
-  >
-    <h2 class="text-4xl mb-2">{title}</h2>
-    <div class="card-slot-container">
+<div class="card-container paper-note flex-1 overflow-hidden w-full h-full">
+  <div class="relative z-10 px-6 py-5 flex flex-col justify-start text-base sm:text-lg leading-relaxed h-full">
+    <h2 class="text-3xl sm:text-4xl mb-2">{title}</h2>
+    <div class="card-slot-container flex-1 flex flex-col">
       <slot />
     </div>
   </div>
@@ -24,16 +19,17 @@ const { image, title } = Astro.props;
   @reference "../styles/global.css";
 
   h2 {
-    font-family: "Dear";
+    font-family: "Dear", "Lora", Georgia, serif;
   }
-  .card-slot-container {
-    a {
-      @apply font-extrabold;
-      text-decoration: underline #1e4a25;
-      &:hover {
-        color: #3e8650; /* manually calculated lighter color */
-      }
-    }
+
+  .card-slot-container :global(a:not(.btn-primary):not(.btn-secondary)) {
+    @apply font-bold;
+    text-decoration: underline #1e4a25;
+    text-underline-offset: 3px;
+  }
+
+  .card-slot-container :global(a:not(.btn-primary):not(.btn-secondary):hover) {
+    color: #3e8650;
   }
 
   .card-container {
@@ -43,41 +39,41 @@ const { image, title } = Astro.props;
 
   .paper-note:nth-child(4n + 1) {
     border-width: 3px 4px 3px 5px;
-    border-radius: 95% 4% 92% 5%/4% 95% 6% 95%;
-    transform: rotate(2deg);
+    border-radius: 95% 4% 92% 5% / 4% 95% 6% 95%;
+    transform: rotate(0.75deg);
 
     > * {
-      transform: rotate(-2deg);
+      transform: rotate(-0.75deg);
     }
   }
 
   .paper-note:nth-child(4n + 2) {
     border-width: 3px 3px 5px 5px;
-    border-radius: 4% 95% 6% 95%/95% 4% 92% 5%;
-    transform: rotate(-2deg);
+    border-radius: 4% 95% 6% 95% / 95% 4% 92% 5%;
+    transform: rotate(-0.75deg);
 
     > * {
-      transform: rotate(2deg);
+      transform: rotate(0.75deg);
     }
   }
 
   .paper-note:nth-child(4n + 3) {
     border-width: 5px 3px 3px 5px;
-    border-radius: 95% 4% 97% 5%/4% 94% 3% 95%;
-    transform: rotate(2deg);
+    border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
+    transform: rotate(0.6deg);
 
     > * {
-      transform: rotate(-2deg);
+      transform: rotate(-0.6deg);
     }
   }
 
   .paper-note:nth-child(4n) {
     border-width: 4px 5px 3px 4px;
-    border-radius: 6% 94% 5% 95%/95% 5% 93% 4%;
-    transform: rotate(-1deg);
+    border-radius: 6% 94% 5% 95% / 95% 5% 93% 4%;
+    transform: rotate(-0.6deg);
 
     > * {
-      transform: rotate(1deg);
+      transform: rotate(0.6deg);
     }
   }
 </style>

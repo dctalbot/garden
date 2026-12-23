@@ -1,0 +1,167 @@
+---
+import db from "../db.json";
+
+interface EventItem {
+  id: string;
+  timestamp: string;
+  title: string;
+  permalink: string;
+}
+
+interface Props {
+  showPast?: boolean;
+  pastLimit?: number;
+}
+
+const { showPast = true, pastLimit = 9 } = Astro.props;
+
+const allEvents: EventItem[] = (db.events || []).filter(
+  (e: EventItem) => e.timestamp && e.title && e.permalink,
+);
+
+const now = Date.now();
+
+const upcoming = allEvents
+  .filter((e) => new Date(e.timestamp).getTime() >= now)
+  .sort(
+    (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime(),
+  );
+
+const past = allEvents
+  .filter((e) => new Date(e.timestamp).getTime() < now)
+  .sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+  )
+  .slice(0, pastLimit);
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+
+const timeFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZoneName: "short",
+});
+
+function formatEventDate(iso: string) {
+  const date = new Date(iso);
+  return `${dateFormatter.format(date)} · ${timeFormatter.format(date)}`;
+}
+---
+
+<div class="space-y-12" data-event-list>
+  <section class="space-y-5">
+    <h2 class="text-3xl sm:text-4xl">Upcoming events</h2>
+
+    <div
+      class:list={[
+        "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6",
+        upcoming.length === 0 && "hidden",
+      ]}
+      data-upcoming-grid
+    >
+      {
+        upcoming.map((event) => (
+          <a
+            href={event.permalink}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-event-card
+            data-timestamp={event.timestamp}
+            class="sketchy-box p-5 flex flex-col justify-between gap-4 no-underline hover:bg-[#f3f7f3] transition-colors"
+          >
+            <div class="space-y-2">
+              <p class="text-sm font-bold uppercase tracking-wide text-[#3e8650]">
+                {formatEventDate(event.timestamp)}
+              </p>
+              <h3 class="text-2xl sm:text-3xl">{event.title}</h3>
+            </div>
+            <span class="inline-link text-base">RSVP on Partiful &rarr;</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div
+      class:list={[
+        "sketchy-box p-6 sm:p-8 max-w-prose space-y-3",
+        upcoming.length > 0 && "hidden",
+      ]}
+      data-upcoming-empty
+    >
+      <p class="text-lg leading-relaxed">
+        No upcoming events are scheduled right now. Follow us on{" "}
+        <a
+          href="https://www.instagram.com/mccarrendemogarden/?hl=en"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-link"
+        >Instagram</a>{" "}
+        or subscribe to our{" "}
+        <a
+          href="https://mccarrendemogarden.substack.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-link"
+        >newsletter</a>{" "}
+        to hear as soon as the next workshop or potluck is announced.
+      </p>
+    </div>
+  </section>
+
+  {
+    showPast && past.length > 0 && (
+      <section class="space-y-5">
+        <h2 class="text-3xl sm:text-4xl">Recent past events</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {past.map((event) => (
+            <a
+              href={event.permalink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sketchy-box p-5 flex flex-col justify-between gap-3 no-underline opacity-90 hover:opacity-100 hover:bg-[#f3f7f3] transition-colors"
+            >
+              <div class="space-y-1.5">
+                <p class="text-sm font-bold text-[#3e8650]">
+                  {formatEventDate(event.timestamp)}
+                </p>
+                <h3 class="text-2xl">{event.title}</h3>
+              </div>
+              <span class="inline-link text-sm">View on Partiful &rarr;</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</div>
+
+<script>
+  const now = Date.now();
+  document.querySelectorAll("[data-event-list]").forEach((container) => {
+    const cards = container.querySelectorAll<HTMLElement>("[data-event-card]");
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const ts = card.getAttribute("data-timestamp");
+      if (ts && new Date(ts).getTime() < now) {
+        card.classList.add("hidden");
+      } else {
+        visibleCount++;
+      }
+    });
+
+    const grid = container.querySelector("[data-upcoming-grid]");
+    const empty = container.querySelector("[data-upcoming-empty]");
+    if (visibleCount === 0) {
+      grid?.classList.add("hidden");
+      empty?.classList.remove("hidden");
+    }
+  });
+</script>
